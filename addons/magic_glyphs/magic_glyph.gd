@@ -51,6 +51,11 @@ static var sound_enabled := true
 	set(v):
 		backdrop = v
 		queue_redraw()
+## Line weight on the icon's 24-unit grid, 1 to 2.5.
+@export_range(1.0, 2.5, 0.05) var line_weight := 1.75:
+	set(v):
+		line_weight = v
+		queue_redraw()
 ## What makes the icon play.
 @export var trigger := Trigger.HOVER
 ## Play the icon's sound with its animation.
@@ -206,7 +211,7 @@ func _draw() -> void:
 		return
 	var k := minf(size.x, size.y) / 24.0
 	var origin := (size - Vector2(24, 24) * k) / 2.0
-	var w := 1.75 * k
+	var w := line_weight * k
 	var style: String = _STYLES[variant]
 	for layer in g["L"]:
 		var m := Transform2D(0.0, Vector2(k, k), 0.0, origin) * _matrix(layer["m"], g["f"])
